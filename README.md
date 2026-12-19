@@ -2,8 +2,6 @@
 
 An ESP32 reads a DHT22 sensor and switches a fan or humidifier according to the room's temperature and relative humidity. A Raspberry Pi or laptop records both readings in SQLite and displays the last hour in a Dash web interface.
 
-![Bench prototype with ESP32, relay board and tilting assembly](docs/prototype.jpg)
-
 ## Control rules
 
 The ESP32 makes the switching decisions. The server records readings and plots trends.

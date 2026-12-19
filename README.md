@@ -16,6 +16,16 @@ At exactly 25 °C, 27 °C, 40% RH or 60% RH, both relays are off. An independent
 
 ## Hardware
 
+![ESP32 wiring with DHT22 on GPIO4, fan relay on GPIO16 and humidifier relay on GPIO17](docs/ESP32-Circuit.png)
+
+The diagram assumes an ESP32-WROOM board and a 5 V active-low relay module with 3.3 V compatible inputs. Check the board labels before wiring. [ESP32-WROVER boards reserve GPIO16 and GPIO17](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32/hw-reference/get-started-devkitc.html).
+
+- **Sensor** — Connect DHT22 VCC to 3V3 and GND to ESP32 GND. If needed, add a [10 kΩ pull-up](https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor) between DATA and 3V3.
+- **Relay supply** — Connect regulated 5 V to VCC. Join the 5 V supply negative, relay GND and ESP32 GND. The bridge in the diagram marks a wire crossing without a junction.
+- **Fan** — Route +12 V through COM1 and NO1 to fan positive. Connect fan negative to the 12 V supply negative.
+- **Humidifier** — For a 5 V unit, route +5 V through COM2 and NO2 to humidifier positive. Return its negative to the 5 V supply negative. Verify the unit's voltage label before applying power.
+
+
 | Component | ESP32 GPIO | Function |
 | --- | --- | --- |
 | DHT22 | 4 | Temperature and humidity data |
